@@ -2,52 +2,32 @@ import 'package:flutter/material.dart';
 import 'pages/profile_page.dart';
 import 'pages/settings_page.dart';
 
+// 应用入口函数，类似于Vue的main.js
 void main() {
   runApp(const MyApp());
 }
 
+// MyApp是整个应用的根组件，相当于Vue的App.vue
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      // 设置主题色，这里用绿色作为种子色
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
       ),
+      // 设置首页
       home: const MyHomePage(title: '我的第一个Flutter应用'),
     );
   }
 }
 
+// MyHomePage是首页组件，继承自StatefulWidget，类似于有状态的Vue组件
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
 
   final String title;
 
@@ -55,55 +35,28 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+// _MyHomePageState是MyHomePage的状态类，管理页面的状态
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+  int _counter = 0; // 计数器变量
 
+  // 点击按钮时调用，计数器加1，setState会触发页面刷新
   void _incrementCounter() {
     setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
       _counter++;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
+      // 顶部导航栏
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
+      // 页面主体内容居中显示
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('您已经点击按钮次数：'),
@@ -114,12 +67,13 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
+      // 右下角的悬浮按钮，点击时计数器加1
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
-        tooltip: 'Increment',
+        tooltip: '加一',
         child: const Icon(Icons.add),
       ),
-      // 添加底部导航栏
+      // 底部导航栏，类似于TabBar
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed, // 支持超过3个tab
         items: const [
@@ -127,20 +81,21 @@ class _MyHomePageState extends State<MyHomePage> {
           BottomNavigationBarItem(icon: Icon(Icons.person), label: '个人'),
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: '设置'),
         ],
+        // 点击底部导航栏的回调
         onTap: (index) {
           switch (index) {
             case 0:
               // 当前就是首页，不需要操作
               break;
             case 1:
-              // 导航到个人资料页面
+              // 跳转到个人资料页面
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const ProfilePage()),
               );
               break;
             case 2:
-              // 导航到设置页面
+              // 跳转到设置页面
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const SettingsPage()),
@@ -148,7 +103,7 @@ class _MyHomePageState extends State<MyHomePage> {
               break;
           }
         },
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      ),
     );
   }
 }
